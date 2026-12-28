@@ -14,23 +14,34 @@ export default async function Page({ params }: Props) {
   const slug = decodeURIComponent((await params).slug);
   const list = await all(), i = list.findIndex((x) => x.slug === slug), p = list[i];
   if (!p) notFound();
-  const next = list[(i + 1) % list.length], screens = lines(p.screens);
-  return (<>
-    <header className="wrap nav dark"><Link href="/"><img src="/logo.png" alt="ATYSIGHTS" /></Link><nav><Link href="/#work">All work</Link></nav><In /></header>
-    <main className="wrap detail">
-      <div className="phead" style={{ background: p.accent }}><small>{p.type}</small><h1>{p.name}</h1><p>{p.problem}</p></div>
-      {p.video && <video src={opt(p.video)} poster={opt(p.cover)} controls preload="none" className="frame" />}
-      {p.body && <section><h2>About the project</h2><p className="max-w-2xl whitespace-pre-line text-lg">{p.body}</p></section>}
-      {(p.live_url || screens.length > 0) && <section><h2>Try it</h2>
-        {p.live_url && <><iframe src={p.live_url} title={p.name} loading="lazy" className="frame h-[70vh]" />
-          <a href={p.live_url} target="_blank" rel="noopener noreferrer" className="chip mt-3 inline-block">Open in a new tab</a></>}
-        {screens.length > 0 && <Gallery items={screens} />}</section>}
-      {lines(p.videos).map((v) => <section key={v.url}><h2>{v.title || "Video"}</h2><video src={opt(v.url)} controls preload="metadata" className="frame" /></section>)}
-      {lines(p.pdfs).map((d) => <details key={d.url} className="doc"><summary>{d.title || "PDF"}</summary>
+  const next = list[(i + 1) % list.length], screens = lines(p.screens), videos = lines(p.videos), pdfs = lines(p.pdfs);
+  const features: string[] = (p.features ?? "").split("\n").filter((x: string) => x.trim());
+  const facts = [["Client", p.client], ["Type", p.type], ["Year", p.year], ["Duration", p.duration], ["Built with", p.stack]].filter((f) => f[1]);
+  const parts = ([["overview", "Overview", p.body], ["features", "Features", features.length], ["live", "Live demo", p.live_url], ["gallery", "Gallery", screens.length], ["videos", "Videos", p.video || videos.length], ["files", "Files", pdfs.length]] as const).filter((x) => x[2]);
+  const block = (id: string, children: React.ReactNode) => parts.some((x) => x[0] === id) &&
+    <section id={id} className="part"><h2>{parts.find((x) => x[0] === id)![1]}</h2><div>{children}</div></section>;
+  const hex = /^#[0-9a-f]{6}$/i.test(p.accent) ? p.accent : "#0055FF";
+  const light = [1, 3, 5].reduce((t, at, n) => t + parseInt(hex.slice(at, at + 2), 16) * [0.299, 0.587, 0.114][n], 0) > 160;
+  return (<div className="proj" style={{ "--a": hex, "--on": light ? "#07122b" : "#fff" } as React.CSSProperties}>
+    <header className="wrap nav"><Link href="/"><img src="/logo.png" alt="ATYSIGHTS" /></Link><nav><Link href="/#work">All work</Link></nav><In /></header>
+    <main className="wrap">
+      <div className="intro-p">
+        <div><h1 dir="auto">{p.name}</h1><p dir="auto">{p.problem}</p>
+          {p.live_url && <a href={p.live_url} target="_blank" rel="noopener noreferrer" className="go">Open the live project</a>}</div>
+        {facts.length > 0 && <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd dir="auto">{v}</dd></div>)}</dl>}
+      </div>
+      {p.cover && <img src={opt(p.cover)} alt="" className="cover" />}
+      {parts.length > 1 && <nav className="jump">{parts.map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}</nav>}
+      {block("overview", <p className="story" dir="auto">{p.body}</p>)}
+      {block("features", <ul className="feat">{features.map((f) => <li key={f} dir="auto">{f}</li>)}</ul>)}
+      {block("live", <iframe src={p.live_url} title={p.name} loading="lazy" className="frame h-[70vh]" />)}
+      {block("gallery", <Gallery items={screens} />)}
+      {block("videos", <div className="gal">{[...(p.video ? [{ title: "", url: p.video }] : []), ...videos].map((v) => <figure key={v.url}><video src={opt(v.url)} controls preload="metadata" className="frame" />{v.title && <figcaption>{v.title}</figcaption>}</figure>)}</div>)}
+      {block("files", pdfs.map((d) => <details key={d.url} className="file"><summary>{d.title || "PDF"}</summary>
         <iframe src={d.url} loading="lazy" className="h-[70vh] w-full" />
-        <a href={d.url.replace("/upload/", "/upload/fl_attachment/")} className="chip">Download</a></details>)}
+        <a href={d.url.replace("/upload/", "/upload/fl_attachment/")}>Download</a></details>))}
       <div className="band"><h2>Want one for your business?</h2><In light>Message me on LinkedIn</In></div>
-      {next.id !== p.id && <Link href={`/p/${next.slug}`} className="doc block text-2xl">Next project: {next.name}</Link>}
+      {next.id !== p.id && <Link href={`/p/${next.slug}`} className="next">Next project: {next.name}</Link>}
     </main>
-  </>);
+  </div>);
 }

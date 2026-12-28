@@ -41,10 +41,7 @@ export function Icon({ l }: { l: any }) {
   );
 }
 export function Gallery({ items }: { items: { title: string; url: string }[] }) {
-  const [i, set] = useState(0);
-  return (<div>
-    <img src={opt(items[i].url)} alt={items[i].title} className="w-full" />
-    <div className="mt-3 flex flex-wrap gap-2">{items.map((s, n) =>
-      <button key={n} onClick={() => set(n)} className="chip" aria-pressed={n === i}>{s.title || n + 1}</button>)}</div>
-  </div>);
+  return <div className="gal">{items.map((s, n) => <figure key={n}>
+    <a href={s.url} target="_blank" rel="noopener noreferrer"><img src={opt(s.url)} alt={s.title || `Screen ${n + 1}`} loading="lazy" /></a>
+    {s.title && <figcaption dir="auto">{s.title}</figcaption>}</figure>)}</div>;
 }
