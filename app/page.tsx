@@ -34,6 +34,10 @@ export default async function Home() {
           : <div className="empty"><h3>Something is being prepared</h3><p>Until then, tell me what you need.</p><In /></div>}</div>
       </div>
     </main>
+    <section className="how"><div className="wrap">
+      <h2>How a project goes</h2>
+      <ol>{[["Understand the work", "We go through how your team works today and where time gets lost."], ["Design the flow", "You see the screens and agree on them before the build starts."], ["Build and try it", "You use working versions early and say what needs to change."], ["Launch and improve", "The system goes into daily use and keeps getting better."]].map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div></section>
     <footer id="contact" className="wrap pb-8">
       <div className="band hi" data-rv><h2>Let’s build the tool your business is missing</h2><In light>Message me on LinkedIn</In><Wave /><div className="foot"><span>© {new Date().getFullYear()} ATYSIGHTS</span><a href="#" className="totop">Back to top<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden><path d="M12 19V5M5 12l7-7 7 7" /></svg></a></div></div>
       {[["social", "Follow me"], ["freelance", "Hire me"]].map(([g, t]) => {

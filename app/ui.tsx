@@ -18,8 +18,8 @@ export function Row({ p }: { p: any }) {
     return () => o.disconnect();
   }, []);
   return (
-    <Link href={`/p/${p.slug}`} onMouseEnter={() => play(true)} onMouseLeave={() => play(false)} className="card">
-      <div className="shot" style={{ background: p.accent }}>
+    <Link href={`/p/${p.slug}`} onMouseEnter={() => play(true)} onMouseLeave={() => play(false)} className="card" style={{ "--a": p.accent } as React.CSSProperties}>
+      <div className="shot">
         {p.preview ? <video ref={v} src={opt(p.preview)} poster={opt(p.cover)} muted loop playsInline preload="none" />
           : p.cover ? <img src={opt(p.cover)} alt="" loading="lazy" /> : <span>{p.name}</span>}
       </div>
