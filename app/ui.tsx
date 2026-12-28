@@ -41,7 +41,7 @@ export function Icon({ l }: { l: any }) {
   );
 }
 export function Gallery({ items }: { items: { title: string; url: string }[] }) {
-  return <div className="gal">{items.map((s, n) => <figure key={n}>
+  return <div className="shots" tabIndex={0}>{items.map((s, n) => <figure key={n}>
     <a href={s.url} target="_blank" rel="noopener noreferrer"><img src={opt(s.url)} alt={s.title || `Screen ${n + 1}`} loading="lazy" /></a>
     {s.title && <figcaption dir="auto">{s.title}</figcaption>}</figure>)}</div>;
 }
