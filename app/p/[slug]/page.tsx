@@ -17,6 +17,8 @@ export default async function Page({ params }: Props) {
   const next = list[(i + 1) % list.length], screens = lines(p.screens), videos = lines(p.videos), pdfs = lines(p.pdfs);
   const features: string[] = (p.features ?? "").split("\n").filter((x: string) => x.trim());
   const facts = [["Client", p.client], ["Type", p.type], ["Year", p.year], ["Duration", p.duration], ["Built with", p.stack]].filter((f) => f[1]);
+  const shot: string | undefined = p.cover || screens[0]?.url;
+  const extra = [["Live demo", p.live_url ? "Available" : ""], ["Screens", screens.length], ["Videos", videos.length + (p.video ? 1 : 0)], ["Documents", pdfs.length]].filter((f) => f[1]);
   const parts = ([["overview", "Overview", p.body], ["features", "Features", features.length], ["live", "Live demo", p.live_url], ["gallery", "Gallery", screens.length], ["videos", "Videos", p.video || videos.length], ["files", "Files", pdfs.length]] as const).filter((x) => x[2]);
   const block = (id: string, children: React.ReactNode) => parts.some((x) => x[0] === id) &&
     <section id={id} className="part"><h2>{parts.find((x) => x[0] === id)![1]}</h2><div>{children}</div></section>;
@@ -25,12 +27,13 @@ export default async function Page({ params }: Props) {
   return (<div className="proj" style={{ "--a": hex, "--on": light ? "#07122b" : "#fff" } as React.CSSProperties}>
     <header className="wrap nav"><Link href="/"><img src="/logo.png" alt="ATYSIGHTS" /></Link><nav><Link href="/#work">All work</Link></nav><In /></header>
     <main className="wrap">
-      <div className="intro-p">
+      <div className={"top" + (shot || p.live_url ? "" : " solo")}>
         <div><h1 dir="auto">{p.name}</h1><p dir="auto">{p.problem}</p>
           {p.live_url && <a href={p.live_url} target="_blank" rel="noopener noreferrer" className="go">Open the live project</a>}</div>
-        {facts.length > 0 && <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd dir="auto">{v}</dd></div>)}</dl>}
+        {(shot || p.live_url) && <div className="screen"><div className="dots" aria-hidden><i /><i /><i /></div>
+          {shot ? <img src={opt(shot)} alt={p.name} /> : <div className="mini-live" aria-hidden><iframe src={p.live_url} title="" tabIndex={-1} /></div>}</div>}
       </div>
-      {p.cover && <img src={opt(p.cover)} alt="" className="cover" />}
+      <dl className="strip">{[...facts, ...extra].map(([k, v]) => <div key={k}><dt>{k}</dt><dd dir="auto">{v}</dd></div>)}</dl>
       {parts.length > 1 && <nav className="jump">{parts.map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}</nav>}
       {block("overview", <p className="story" dir="auto">{p.body}</p>)}
       {block("features", <ul className="feat">{features.map((f) => <li key={f} dir="auto">{f}</li>)}</ul>)}
