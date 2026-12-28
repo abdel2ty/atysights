@@ -44,7 +44,6 @@ export default async function Home() {
         const items = l.data?.filter((x) => x.grp === g) ?? [];
         return items.length > 0 && <div key={g} className="links"><h3>{t}</h3><div>{items.map((x) => <Icon key={x.id} l={x} />)}</div></div>;
       })}
-      <img src="/logo.png" alt="" className="sign" />
     </footer>
   </>);
 }

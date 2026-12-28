@@ -31,7 +31,7 @@ export default async function Page({ params }: Props) {
       <div className={"top" + (first ? "" : shot || p.live_url ? " wide" : " solo")}>
         <div><h1 dir="auto">{p.name}</h1><p dir="auto">{p.problem}</p>
           {p.live_url && <a href={p.live_url} target="_blank" rel="noopener noreferrer" className="go">Open the live project</a>}</div>
-        {first ? <video src={opt(first.url)} controls playsInline preload="metadata" className="reelv" />
+        {first ? <video src={opt(first.url)} autoPlay muted loop controls playsInline preload="metadata" className="reelv" />
           : (shot || p.live_url) && <div className="screen">{shot ? <img src={opt(shot)} alt={p.name} /> : <div className="mini-live" aria-hidden><iframe src={p.live_url} title="" tabIndex={-1} /></div>}</div>}
       </div>
       <dl className="strip">{[...facts, ...extra].map(([k, v]) => <div key={k}><dt>{k}</dt><dd dir="auto">{v}</dd></div>)}</dl>

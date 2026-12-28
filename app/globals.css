@@ -165,16 +165,15 @@ html{scroll-behavior:smooth}
 .how li{counter-increment:s;border-top:3px solid #0055FF;padding-top:1.25rem}.how li::before{content:counter(s);display:block;font:600 3rem/1 "Unbounded",sans-serif;color:#0055FF;margin-bottom:1.5rem}
 .how h3{font-size:1.15rem;margin-bottom:.5rem}
 /* logo: the file is trimmed, so height = letter height */
-.nav .brand img,.nav a>img{height:clamp(1.05rem,4.6vw,1.9rem);width:auto}.adm.login img{height:1.6rem;width:auto;justify-self:start}
+.nav .brand img,.nav a>img{height:clamp(.9rem,3.6vw,1.35rem);width:auto}.adm.login img{height:1.6rem;width:auto;justify-self:start}
 /* video: quiet frame */
 .reelv,#videos .reelv{border-radius:.5rem;box-shadow:none;border:1px solid #e5e9f2}.screen{border-radius:.75rem;box-shadow:none}
 /* gallery on phones: one screen per swipe, the next one peeking */
 @media(max-width:899px){.shots{gap:.75rem}.shots figure{width:86%}.shots img{width:100%;height:auto;max-width:100%;max-height:70svh}}
 /* finishing touch: reading progress, images settling in, giant sign-off */
-.sign{display:block;width:100%;height:auto;padding-block:clamp(2rem,6vw,5rem) 1rem}
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
 body::after{content:"";position:fixed;inset:0 0 auto;height:4px;z-index:60;background:#0055FF;transform-origin:0 50%;animation:grow linear both;animation-timeline:scroll(root)}
 .proj::after{content:"";position:fixed;inset:0 0 auto;height:4px;z-index:61;background:var(--a);transform-origin:0 50%;animation:grow linear both;animation-timeline:scroll(root)}
-.shot>img,.shot>video,.sign{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 35%}}}
+.shot>img,.shot>video{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 35%}}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes settle{from{opacity:.2;transform:translateY(2.5rem) scale(1.08)}}
